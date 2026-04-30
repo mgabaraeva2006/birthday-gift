@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Поздравление</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="space"></canvas>
+  <div class="letter-screen">
+    <div class="cake-screen">
+      <div class="cake" id="cake">
+        <div class="candle">
+          <div class="wax"></div>
+          <div class="flame"></div>
+        </div>
+        <div class="cake-plate"></div>
+        <div class="cake-top">
+          <div class="icing"></div>
+          <span class="sprinkle sprinkle1"></span>
+          <span class="sprinkle sprinkle2"></span>
+          <span class="sprinkle sprinkle3"></span>
+          <span class="sprinkle sprinkle4"></span>
+          <span class="sprinkle sprinkle5"></span>
+        </div>
+        <div class="cake-layer cake-layer1"></div>
+        <div class="cake-layer cake-layer2"></div>
+        <div class="cake-base"></div>
+        <div class="cake-shadow"></div>
+        <div class="smoke" id="smoke"></div>
+      </div>
+      <p class="cake-text">Бадым мае</p>
+    </div>
+  </div>
+  <script src="index.js"></script>
+  <script>
+    const cake = document.getElementById('cake');
+    const smoke = document.getElementById('smoke');
+
+    cake.addEventListener('click', () => {
+      if (!cake.classList.contains('blown')) {
+        cake.classList.add('blown');
+        smoke.classList.add('active');
+        setTimeout(() => {
+          window.location.href = 'final.html';
+        }, 1400);
+      }
+    });
+  </script>
+</body>
+</html>

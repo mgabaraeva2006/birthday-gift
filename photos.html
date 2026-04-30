@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Фото</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="photo-page">
+  <canvas id="space"></canvas>
+  <div class="letter-screen">
+    <div class="final-screen">
+      <div class="final-card">
+        <h1>Наши фото</h1>
+        <div class="photo-grid">
+          <div class="photo-card photo-card-large" data-full="images/photo1.jpg">
+            <img src="images/photo1.jpg" alt="Фото 1" />
+          </div>
+          <div class="photo-card photo-card-small" data-full="images/photo2.jpg">
+            <img src="images/photo2.jpg" alt="Фото 2" />
+          </div>
+          <div class="photo-card photo-card-small-alt" data-full="images/photo3.jpg">
+            <img src="images/photo3.jpg" alt="Фото 3" />
+          </div>
+          <div class="photo-card photo-card-large-alt" data-full="images/photo4.jpg">
+            <img src="images/photo4.jpg" alt="Фото 4" />
+          </div>
+          <div class="photo-card photo-card-small" data-full="images/photo5.jpg">
+            <img src="images/photo5.jpg" alt="Фото 5" />
+          </div>
+          <div class="photo-card photo-card-small-alt" data-full="images/photo6.jpg">
+            <img src="images/photo6.jpg" alt="Фото 6" />
+          </div>
+          <div class="photo-card photo-card-large-alt" data-full="images/photo7.jpg">
+            <img src="images/photo7.jpg" alt="Фото 7" />
+          </div>
+          <div class="photo-card photo-card-large" data-full="images/photo8.jpg">
+            <img src="images/photo8.jpg" alt="Фото 8" />
+          </div>
+        </div>
+        <button class="magic-btn" onclick="location.href='final.html'">Назад</button>
+      </div>
+    </div>
+  </div>
+  <div class="photo-modal" id="photoModal">
+    <div class="photo-modal-content">
+      <button class="close-modal" id="closeModal">×</button>
+      <img id="modalImage" src="" alt="Просмотр фото" />
+    </div>
+  </div>
+  <script src="index.js"></script>
+  <script>
+    const photoCards = document.querySelectorAll('.photo-card');
+    const modal = document.getElementById('photoModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeModal = document.getElementById('closeModal');
+
+    photoCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const src = card.getAttribute('data-full');
+        modalImage.src = src;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    closeModal.addEventListener('click', () => {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
